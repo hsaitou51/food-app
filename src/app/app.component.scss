@@ -1,0 +1,28 @@
+.sidebar {
+  transition: all 0.3s;
+}
+
+.custom-nav {
+  .nav-link {
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    opacity: 0.8;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      opacity: 1;
+    }
+
+    &.active {
+      background: #0d6efd;
+      font-weight: bold;
+      opacity: 1;
+      box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+    }
+  }
+}
+
+main {
+  min-height: 100vh;
+}

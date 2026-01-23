@@ -1,21 +1,24 @@
-<div class="container mt-4">
-  <h2 class="mb-4 text-secondary border-bottom pb-2">原材料マスター登録</h2>
+<div class="fade-in">
+  <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+    <h2 class="h3 mb-0 text-secondary"><i class="bi bi-box-seam me-2"></i>原材料マスター登録</h2>
+    <span class="badge bg-light text-dark border">登録件数: {{ingredientList.length}}件</span>
+  </div>
 
-  <form [formGroup]="ingredientForm" (ngSubmit)="onSubmit()" class="row g-3 p-4 bg-light border rounded shadow-sm">
+  <form [formGroup]="ingredientForm" (ngSubmit)="onSubmit()" class="row g-3 p-4 bg-light border rounded shadow-sm mb-5">
     <div class="col-md-2">
       <label class="form-label fw-bold small">管理コード *</label>
-      <input type="text" formControlName="code" class="form-control shadow-sm">
+      <input type="text" formControlName="code" class="form-control shadow-sm border-secondary-subtle">
     </div>
     <div class="col-md-3">
       <label class="form-label fw-bold small">大分類 *</label>
-      <select formControlName="mainCategory" class="form-select shadow-sm" (change)="onMainCategoryChange()">
+      <select formControlName="mainCategory" class="form-select shadow-sm border-secondary-subtle" (change)="onMainCategoryChange()">
         <option value="">選択...</option>
         <option *ngFor="let c of categories" [value]="c.main">{{c.main}}</option>
       </select>
     </div>
     <div class="col-md-3">
       <label class="form-label fw-bold small">中分類 *</label>
-      <select formControlName="subCategory" class="form-select shadow-sm">
+      <select formControlName="subCategory" class="form-select shadow-sm border-secondary-subtle">
         <option value="">選択...</option>
         <option *ngFor="let s of subCategories" [value]="s">{{s}}</option>
       </select>
@@ -23,66 +26,84 @@
     <div class="col-md-4">
       <label class="form-label fw-bold small">原材料名 *</label>
       <div class="input-group shadow-sm">
-        <input type="text" formControlName="name" class="form-control">
-        <div class="input-group-text bg-white">
+        <input type="text" formControlName="name" class="form-control border-secondary-subtle">
+        <div class="input-group-text bg-white border-secondary-subtle">
           <input class="form-check-input mt-0" type="checkbox" formControlName="isFavorite" id="favCheck">
           <label class="form-check-label small ms-1 text-primary fw-bold" for="favCheck">⭐</label>
         </div>
       </div>
     </div>
 
-    <div class="col-md-2"><label class="small fw-bold">仕入単価</label><input type="number" formControlName="unitPrice" class="form-control shadow-sm"></div>
+    <div class="col-md-2"><label class="small fw-bold">仕入単価</label><input type="number" formControlName="unitPrice" class="form-control shadow-sm border-secondary-subtle"></div>
     <div class="col-md-2">
       <label class="small fw-bold">単位</label>
-      <select formControlName="unit" class="form-select shadow-sm">
+      <select formControlName="unit" class="form-select shadow-sm border-secondary-subtle">
         <option value="kg">kg</option><option value="g">g</option><option value="L">L</option>
         <option value="ml">ml</option><option value="個">個</option><option value="本">本</option>
       </select>
     </div>
-    <div class="col-md-2"><label class="small fw-bold">内容量(g/ml)</label><input type="number" formControlName="netContent" class="form-control shadow-sm"></div>
-    <div class="col-md-2"><label class="small fw-bold">歩留(%)</label><input type="number" formControlName="yieldRate" class="form-control shadow-sm"></div>
-    <div class="col-md-4"><label class="small fw-bold">添加物</label><input type="text" formControlName="additives" class="form-control shadow-sm" placeholder="乳化剤など"></div>
+    <div class="col-md-2"><label class="small fw-bold">内容量(g/ml)</label><input type="number" formControlName="netContent" class="form-control shadow-sm border-secondary-subtle"></div>
+    <div class="col-md-2"><label class="small fw-bold">歩留(%)</label><input type="number" formControlName="yieldRate" class="form-control shadow-sm border-secondary-subtle"></div>
+    <div class="col-md-4"><label class="small fw-bold">添加物</label><input type="text" formControlName="additives" class="form-control shadow-sm border-secondary-subtle" placeholder="乳化剤など"></div>
 
-    <div class="col-12"><label class="small fw-bold">複合原材料詳細（ラベル）</label><input type="text" formControlName="labelDetails" class="form-control shadow-sm"></div>
+    <div class="col-12"><label class="small fw-bold">複合原材料詳細（ラベル表示用）</label><input type="text" formControlName="labelDetails" class="form-control shadow-sm border-secondary-subtle"></div>
 
-    <div formGroupName="nutrition" class="row g-2 mt-2 bg-white p-2 rounded border mx-0 shadow-sm">
-      <div class="col text-center"><label class="small fw-bold">熱量</label><input type="number" formControlName="calories" class="form-control form-control-sm"></div>
-      <div class="col text-center"><label class="small fw-bold">蛋白</label><input type="number" formControlName="protein" class="form-control form-control-sm"></div>
-      <div class="col text-center"><label class="small fw-bold">脂質</label><input type="number" formControlName="fat" class="form-control form-control-sm"></div>
-      <div class="col text-center"><label class="small fw-bold">炭水</label><input type="number" formControlName="carbohydrates" class="form-control form-control-sm"></div>
-      <div class="col text-center"><label class="small fw-bold">食塩</label><input type="number" formControlName="salt" class="form-control form-control-sm"></div>
+    <div formGroupName="nutrition" class="row g-2 mt-2 bg-white p-3 rounded border mx-0 shadow-sm">
+      <div class="col text-center border-end"><label class="small fw-bold d-block text-muted">熱量(kcal)</label><input type="number" formControlName="calories" class="form-control form-control-sm border-0 text-center fw-bold"></div>
+      <div class="col text-center border-end"><label class="small fw-bold d-block text-muted">蛋白(g)</label><input type="number" formControlName="protein" class="form-control form-control-sm border-0 text-center fw-bold"></div>
+      <div class="col text-center border-end"><label class="small fw-bold d-block text-muted">脂質(g)</label><input type="number" formControlName="fat" class="form-control form-control-sm border-0 text-center fw-bold"></div>
+      <div class="col text-center border-end"><label class="small fw-bold d-block text-muted">炭水(g)</label><input type="number" formControlName="carbohydrates" class="form-control form-control-sm border-0 text-center fw-bold"></div>
+      <div class="col text-center"><label class="small fw-bold d-block text-muted">食塩(g)</label><input type="number" formControlName="salt" class="form-control form-control-sm border-0 text-center fw-bold"></div>
     </div>
 
     <div class="col-12 mt-4 text-center border-top pt-3">
-      <button type="submit" class="btn btn-primary btn-lg px-5 shadow" [disabled]="ingredientForm.invalid">原材料を登録</button>
+      <button type="submit" class="btn btn-primary btn-lg px-5 shadow-sm rounded-pill" [disabled]="ingredientForm.invalid">
+        <i class="bi bi-plus-circle me-2"></i>原材料を登録
+      </button>
     </div>
   </form>
 
-  <div class="mt-5 mb-3 d-flex justify-content-between align-items-center">
-    <h3 class="h4">登録済み原材料一覧</h3>
-    <input type="text" class="form-control w-25 shadow-sm" placeholder="🔍 名称・コードで検索" [(ngModel)]="searchTerm">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="h4 mb-0 text-secondary">登録済み原材料一覧</h3>
+    <div class="input-group w-50">
+      <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+      <input type="text" class="form-control border-start-0 shadow-sm" placeholder="名称・コードで検索..." [(ngModel)]="searchTerm">
+    </div>
   </div>
 
-  <table class="table table-hover bg-white border shadow-sm align-middle" style="font-size: 0.9rem;">
-    <thead class="table-dark">
-      <tr>
-        <th style="width: 15%;">分類</th>
-        <th>名称</th>
-        <th>単価/内容量</th>
-        <th>操作</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let item of filteredList; let i = index">
-        <td><span class="badge bg-info text-dark">{{item.mainCategory}}</span><br><small class="text-muted">{{item.subCategory}}</small></td>
-        <td>
-          <span *ngIf="item.isFavorite" class="text-warning me-1">⭐</span>
-          <strong>{{item.code}}</strong>: {{item.name}}
-          <div class="x-small text-muted" *ngIf="item.labelDetails" style="font-size: 0.75rem;">詳細: {{item.labelDetails}}</div>
-        </td>
-        <td>{{item.unitPrice | number}}円 / {{item.netContent}}{{item.unit}}</td>
-        <td><button (click)="deleteIngredient(i)" class="btn btn-sm btn-outline-danger border-0">削除</button></td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="table-responsive rounded shadow-sm border">
+    <table class="table table-hover bg-white mb-0 align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th style="width: 15%;">分類</th>
+          <th>名称 / ラベル詳細</th>
+          <th style="width: 20%;">単価/内容量</th>
+          <th style="width: 10%;" class="text-center">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filteredList; let i = index">
+          <td class="bg-light">
+            <span class="badge bg-info text-dark">{{item.mainCategory}}</span><br>
+            <small class="text-muted">{{item.subCategory}}</small>
+          </td>
+          <td>
+            <div class="d-flex align-items-center">
+              <span *ngIf="item.isFavorite" class="text-warning me-2 h5 mb-0">⭐</span>
+              <div>
+                <span class="fw-bold">{{item.code}}</span>: {{item.name}}
+                <div class="small text-muted" style="font-size: 0.75rem;">{{item.labelDetails}}</div>
+              </div>
+            </div>
+          </td>
+          <td class="fw-bold">{{item.unitPrice | number}}円 / {{item.netContent}}{{item.unit}}</td>
+          <td class="text-center">
+            <button (click)="deleteIngredient(i)" class="btn btn-sm btn-outline-danger border-0">
+              <i class="bi bi-trash"></i> 削除
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>
