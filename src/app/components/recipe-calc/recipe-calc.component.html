@@ -1,0 +1,95 @@
+<div class="container mt-5 mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3 bg-primary text-white p-3 rounded shadow">
+    <h2 class="h4 mb-0">配合計算 (ルセット作成)</h2>
+    <button (click)="loadMasterData()" class="btn btn-light btn-sm fw-bold">マスター同期</button>
+  </div>
+
+  <div class="card mb-3 border-0 bg-light shadow-sm">
+    <div class="card-body row g-3">
+      <div class="col-md-2"><label class="small fw-bold text-muted">管理コード</label><input type="text" class="form-control" [(ngModel)]="recipeCode"></div>
+      <div class="col-md-4"><label class="small fw-bold text-muted">名称</label><input type="text" class="form-control" [(ngModel)]="recipeName"></div>
+      <div class="col-md-3"><label class="small fw-bold text-muted">仕上がり量</label><input type="number" class="form-control" [(ngModel)]="yieldAmount" (input)="calculateYield()"></div>
+      <div class="col-md-3">
+        <label class="small fw-bold text-muted">単位</label>
+        <select class="form-select" [(ngModel)]="yieldUnit" (change)="calculateYield()">
+          <option value="g">g</option><option value="kg">kg</option>
+          <option value="皿">皿</option><option value="個">個</option><option value="本">本</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4 border-0 shadow-sm">
+    <div class="card-header bg-dark text-white py-2 small">🔍 材料絞り込みフィルタ</div>
+    <div class="card-body py-2 bg-light">
+      <div class="row g-2 align-items-center">
+        <div class="col-md-4"><select class="form-select form-select-sm" [(ngModel)]="filterMain" (change)="onFilterMainChange()"><option value="">全大分類</option><option *ngFor="let c of categories" [value]="c.main">{{c.main}}</option></select></div>
+        <div class="col-md-4"><select class="form-select form-select-sm" [(ngModel)]="filterSub"><option value="">全中分類</option><option *ngFor="let s of filteredSubCats" [value]="s">{{s}}</option></select></div>
+        <div class="col-md-4 small text-muted">※⭐マークは常に優先表示されます</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle bg-white mb-0" style="font-size: 0.85rem;">
+      <thead class="table-secondary">
+        <tr>
+          <th style="width: 35%;">原材料</th>
+          <th style="width: 15%;">使用量</th>
+          <th>原価</th>
+          <th>熱量</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of recipeRows; let i = index">
+          <td>
+            <select class="form-select form-select-sm border-0 bg-transparent fw-bold" [(ngModel)]="row.selectedIngredient" (change)="calculate(row)">
+              <option [ngValue]="null">選択してください...</option>
+              <option *ngFor="let ing of getAvailableIngredients()" [ngValue]="ing">
+                {{ ing.isFavorite ? '⭐' : '' }} [{{ing.subCategory}}] {{ing.name}}
+              </option>
+            </select>
+          </td>
+          <td><input type="number" class="form-control form-control-sm text-end" [(ngModel)]="row.amount" (input)="calculate(row)"></td>
+          <td class="text-end fw-bold text-success">{{row.cost | number}}円</td>
+          <td class="text-end">{{row.nutrition.calories}}</td>
+          <td class="text-center"><button class="btn btn-outline-danger btn-sm border-0" (click)="removeRow(i)">×</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <button (click)="addRow()" class="btn btn-primary mt-3 shadow-sm px-4">+ 材料追加</button>
+
+  <div class="card mt-4 shadow border-0 overflow-hidden" *ngIf="recipeRows.length > 0">
+    <div class="card-body bg-light">
+      <div class="row text-center g-3 border-bottom pb-3 mb-3">
+        <div class="col-md-4 border-end">
+          <div class="small text-muted">1 {{yieldUnit}} あたりの原価</div>
+          <div class="h3 mb-0 text-primary fw-bold">{{unitCost | number}}円</div>
+        </div>
+        <div class="col-md-4 border-end">
+          <div class="small text-muted">仕込1kg単価</div>
+          <div class="h3 mb-0 text-dark fw-bold">{{kgPrice | number}}円</div>
+        </div>
+        <div class="col-md-4">
+          <div class="small text-muted">投入原価合計</div>
+          <div class="h4 mb-0 text-success">{{totals.cost | number}}円</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-3 rounded border shadow-sm mb-3">
+        <div class="mb-2"><span class="badge bg-secondary me-2">添加物</span><small>{{containedAdditives.join(', ') || 'なし'}}</small></div>
+        <div><span class="badge bg-secondary me-2">原材料ラベル</span><div class="x-small text-muted mt-2 p-2 bg-light rounded" style="max-height: 100px; overflow-y: auto;">{{combinedLabel}}</div></div>
+      </div>
+
+      <div class="mb-3">
+        <span *ngFor="let a of containedAllergens" class="badge me-1" [ngClass]="isMajorAllergen(a) ? 'bg-danger' : 'bg-warning text-dark'">{{a}}</span>
+      </div>
+
+      <div class="text-end border-top pt-3">
+        <button (click)="registerToMaster()" class="btn btn-success btn-lg px-5 shadow rounded-pill">マスターに登録</button>
+      </div>
+    </div>
+  </div>
+</div>
